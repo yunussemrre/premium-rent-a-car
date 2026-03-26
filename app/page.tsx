@@ -1,65 +1,89 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen bg-white text-black">
+      {/* Hero Section - Büyük Karşılama Alanı */}
+      <section className="relative h-[80vh] flex items-center justify-center bg-slate-900 text-white overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=2070" 
+          className="absolute inset-0 w-full h-full object-cover opacity-40" 
+          alt="Luxury Car"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div className="relative z-10 text-center px-4">
+          <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">YOLCULUĞUNUZ <br/> <span className="text-blue-500">PREMIUM</span> BAŞLASIN</h1>
+          <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            En yeni model araçlar, en uygun fiyatlar ve 7/24 destek ile hayalindeki sürüşü şimdi keşfet.
           </p>
+          <div className="flex gap-4 justify-center">
+            <Link href="/rentals" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-xl">
+              Araçları Keşfet
+            </Link>
+            <Link href="/about" className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-8 py-4 rounded-full font-bold text-lg transition">
+              Hakkımızda
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Avantajlar Bölümü */}
+      <section className="py-20 px-10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+          <div>
+            <div className="text-4xl mb-4">🛡️</div>
+            <h3 className="text-xl font-bold mb-2">Tam Sigorta</h3>
+            <p className="text-gray-500 text-sm">Tüm araçlarımız full kasko ve sigorta kapsamındadır.</p>
+          </div>
+          <div>
+            <div className="text-4xl mb-4">⚡</div>
+            <h3 className="text-xl font-bold mb-2">Hızlı Teslimat</h3>
+            <p className="text-gray-500 text-sm">Rezervasyon sonrası 15 dakikada aracınız kapınızda.</p>
+          </div>
+          <div>
+            <div className="text-4xl mb-4">📍</div>
+            <h3 className="text-xl font-bold mb-2">7/24 Destek</h3>
+            <p className="text-gray-500 text-sm">Yolda kaldığınızda veya bir sorunuz olduğunda yanınızdayız.</p>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      // app/page.tsx dosyasının içine, önceki bölümlerin (Hero ve Avantajlar) hemen altına ekle:
+
+      {/* Nasıl Çalışır Bölümü */}
+      <section className="py-20 bg-gray-50 px-10 text-black">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-black text-center mb-16 uppercase tracking-tighter">3 Kolay Adımda Kirala</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="relative p-8 bg-white rounded-[2.5rem] shadow-sm">
+              <span className="absolute -top-6 -left-6 w-12 h-12 bg-blue-600 text-white flex items-center justify-center rounded-full font-black text-xl">1</span>
+              <h4 className="text-xl font-bold mb-3">Aracını Seç</h4>
+              <p className="text-gray-500 text-sm">Geniş filomuzdan sana en uygun olanı saniyeler içinde bul.</p>
+            </div>
+            <div className="relative p-8 bg-white rounded-[2.5rem] shadow-sm">
+              <span className="absolute -top-6 -left-6 w-12 h-12 bg-blue-600 text-white flex items-center justify-center rounded-full font-black text-xl">2</span>
+              <h4 className="text-xl font-bold mb-3">Bilgilerini Gir</h4>
+              <p className="text-gray-500 text-sm">Üyeliğini oluştur, güvenli ödeme adımına geç.</p>
+            </div>
+            <div className="relative p-8 bg-white rounded-[2.5rem] shadow-sm">
+              <span className="absolute -top-6 -left-6 w-12 h-12 bg-blue-600 text-white flex items-center justify-center rounded-full font-black text-xl">3</span>
+              <h4 className="text-xl font-bold mb-3">Keyfini Çıkar</h4>
+              <p className="text-gray-500 text-sm">Aracın kapına gelsin veya ofisimizden teslim al.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer / Alt Bilgi */}
+      <footer className="bg-white border-t py-12 px-10 text-center">
+        <p className="font-black text-blue-600 text-xl mb-4">PREMIUM RENT A CAR</p>
+        <div className="flex justify-center gap-6 text-gray-400 text-sm font-bold mb-6">
+          <Link href="/">Ana Sayfa</Link>
+          <Link href="/rentals">Araçlar</Link>
+          <Link href="/about">Hakkımızda</Link>
+        </div>
+        <p className="text-gray-300 text-xs">© 2024 Tüm hakları saklıdır.</p>
+      </footer>
+    </main>
   );
 }
