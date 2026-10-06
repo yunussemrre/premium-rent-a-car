@@ -1,25 +1,30 @@
 import { NextResponse } from "next/server";
-// 3 basamak dışarı çıkıyoruz: cars -> api -> app -> ana dizin
 import dbConnect from "../../../lib/db";
 import Car from "../../../models/Car";
 
+// 1. ARAÇLARI LİSTELEME (GET)
 export async function GET() {
-    try {
-        await dbConnect();
-        const cars = await Car.find({});
-        return NextResponse.json(cars);
-    } catch (error) {
-        return NextResponse.json({ error: "Veri çekilemedi" }, { status: 500 });
-    }
+  try {
+    await dbConnect();
+    const cars = await Car.find({});
+    return NextResponse.json(cars);
+  } catch (error: any) {
+    return NextResponse.json({ error: "Veriler alınamadı" }, { status: 500 });
+  }
 }
 
+// 2. YENİ ARAÇ EKLEME (POST) - İŞTE EKSİK OLAN BUYDU!
 export async function POST(request: Request) {
-    try {
-        await dbConnect();
-        const body = await request.json();
-        const car = await Car.create(body);
-        return NextResponse.json(car);
-    } catch (error) {
-        return NextResponse.json({ error: "Ekleme başarısız" }, { status: 400 });
-    }
+  try {
+    await dbConnect();
+    const body = await request.json();
+
+    // Veritabanına yeni aracı kaydet
+    const newCar = await Car.create(body);
+
+    return NextResponse.json(newCar, { status: 201 });
+  } catch (error: any) {
+    console.error("ARAÇ EKLEME HATASI:", error.message);
+    return NextResponse.json({ error: "Araç eklenemedi: " + error.message }, { status: 400 });
+  }
 }

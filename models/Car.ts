@@ -13,6 +13,7 @@ const CarSchema = new Schema({
   description: { type: String, default: "Premium sürüş deneyimi için tasarlanmış konforlu bir araç." },
   imageUrl: { type: String },
   isAvailable: { type: Boolean, default: true },
+  location: { type: String, default: "İstanbul Merkez" }, // Yeni alanımız
   rentedBy: { type: String, default: null },
 });
 

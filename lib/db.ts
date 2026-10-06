@@ -1,38 +1,18 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI || "";
+const MONGODB_URI = process.env.MONGODB_URI;
 
-if (!MONGODB_URI) {
-    throw new Error("Lütfen .env.local dosyasına MONGODB_URI ekleyin");
+export default async function dbConnect() {
+  if (mongoose.connection.readyState >= 1) return;
+
+  try {
+    console.log("⏳ BAĞLANTI DENENİYOR...");
+    // 5 saniye içinde bağlanamazsa hata ver, sistemi bekletme
+    await mongoose.connect(MONGODB_URI as string, {
+      serverSelectionTimeoutMS: 5000, 
+    });
+    console.log("✅ BAĞLANTI BAŞARILI!");
+  } catch (error: any) {
+    console.log("❌ BAĞLANTI HATASI:", error.message);
+  }
 }
-
-let cached = (global as any).mongoose;
-
-if (!cached) {
-    cached = (global as any).mongoose = { conn: null, promise: null };
-}
-
-async function dbConnect() {
-    if (cached.conn) return cached.conn;
-
-    if (!cached.promise) {
-        const opts = {
-            bufferCommands: false,
-        };
-
-        cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-            return mongoose;
-        });
-    }
-
-    try {
-        cached.conn = await cached.promise;
-    } catch (e) {
-        cached.promise = null;
-        throw e;
-    }
-
-    return cached.conn;
-}
-
-export default dbConnect;
